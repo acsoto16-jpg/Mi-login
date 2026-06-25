@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Aplicación Dinámica</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="miScript" src=""></iframe>
+
+    <script>
+        // 1. Aquí colocas tu URL raíz base sin el signo de pregunta al final
+        const urlBaseScript = "https://script.google.com/macros/s/AKfycbwxvJ84YfyzB0h3QtvziaH9PwDJA-O5r5sw8-Lvnxe2tLNWD57H2LNno5xcM_vq7sCT/exec";
+        
+        // 2. Este fragmento captura de forma automática los SKU o páginas extras (?sku=... o ?page=...)
+        const parametrosActuales = window.location.search;
+        
+        // 3. Une la URL base de Google con los parámetros dinámicos que solicites
+        document.getElementById("miScript").src = urlBaseScript + parametrosActuales;
+    </script>
+
+</body>
+</html>
